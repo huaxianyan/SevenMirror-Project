@@ -229,7 +229,7 @@
 
 ## 6.15 执行进展（2026-09-20）：包名统一为 `com.neko7ina.sevenmirror`（三端）——已合入并部署
 
-- 用户 2026-09-20 决定把包名统一到 `com.neko7ina.sevenmirror`，**范围＝全仓库 + 跨端协议资产**：`app` 的 `applicationId` 与 `namespace`、五个 core 模块（`com.neko7ina.sevenmirror.crypto`／`.notification`／`.protocol`／`.transport`）、测试应用（`com.neko7ina.sevenmirror.fixture`）、源码目录，以及 server 源头 proto 的 `java_package` 与 golden vector 里的示例源应用 id。
+- 用户 2026-09-20 决定把包名统一到 `com.neko7ina.sevenmirror`，**范围＝全仓库 + 跨端协议资产**：`app` 的 `applicationId` 与 `namespace`、五个 core 模块（`com.neko7ina.sevenmirror.crypto`／`.notification`／`.protocol`／`.transport`）、测试应用（`com.neko7ina.sevenmirror.testapp`）、源码目录，以及 server 源头 proto 的 `java_package` 与 golden vector 里的示例源应用 id。
 - **节奏**：先在日常使用期测试两天，无异常后**随正式版一次性完成**，不为此单独发一轮。用户随后追加三条决定：「手机版先跑着，改包名先开分支做，节约到时候的时间」「既然 CI 写死了那就更改 CI，改就改彻底」「其他两端也要改的一起改，反正正式版三端都要发布新的」。**三端改动已在各自 `refactor/rename-package` 分支完成**，证据在 `.tools/pkg-rename/`。**当晚用户改主意提前落地**（见 6.16）：不再等正式版，分支已 `--ff-only` 合入 main 并部署，理由是「避免旧版本测试完结果因为新的测试出了问题」。
 - **三端分支 HEAD**：server `2f496cecd293493982dce6b0458e8ab4813b07e9`（分支 CI `35511855670` 的 `test` 已通过）、android `871d9a4` → `09858e7`（命名空间轮的分支 CI `35510871768` 全绿）、extension `7a37016`。
 - 影响面：`applicationId` 变化会被系统视为**另一个应用**，需重新加入设备（用户明确自行重走注册流程，旧包可直接卸载）。
@@ -237,7 +237,7 @@
 - **`UPSTREAM_REF` 曾指向 server 分支上的提交**：server 合入 main 时用快进（`--ff-only`），提交 SHA 不变则该引用继续有效（实际合并后 server main 就是 `2f496ce`，**一个 pin 都没重算**）；若改用 rebase 或 merge 提交，三端 pin 与 `UPSTREAM_REF` 都必须重算。合并顺序：server 先合（协议源头），再 android 与 extension。
 - **`chrome-extension/docs/spikes/SPIKE-004.md` 保留旧包名**：它是 2026-08-17 的实测叙述，改掉会把当时的结果写成不成立的事实。
 - **技能里的包名示例已同步**（8 个文件 28 处，脚本 `.tools/pkg-rename/rename-skills.py`）：`sevenmirror-delivery`、`sevenmirror-android-device-verify` 及其 `publish-notifications.py`、`sevenmirror-android-network-transition-verify` 及其 `verify-network-transition.py`、`sevenmirror-daily-soak-check` 的 `phone_state.py`／`soak_report.py`、`walletassistant-device-verify` 的顺带提及处。**改的时机跟着换包走**——技能描述的是运行环境实况，提前改会让它对不上。
-- **应用选择列表不需要为此改代码**：`InstalledApplicationCatalog.load` 一直用 `.filter { it.packageName != context.packageName }`（运行时包名），改包名会自动跟随；测试应用 `Notification Fixture` 按用户决定**保留在列表里**（它是真机验收用的发通知工具，不选它就不产生任何影响）。
+- **应用选择列表不需要为此改代码**：`InstalledApplicationCatalog.load` 一直用 `.filter { it.packageName != context.packageName }`（运行时包名），改包名会自动跟随；测试应用 `Notification Test` 按用户决定**保留在列表里**（它是真机验收用的发通知工具，不选它就不产生任何影响）。
 
 ## 6.16 执行进展（2026-09-20 晚）：包名统一提前落地（合入 main + 部署 + 换包）
 
