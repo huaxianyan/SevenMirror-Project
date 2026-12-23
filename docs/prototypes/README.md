@@ -28,4 +28,4 @@
 
 通过独立、无窗口的 Edge 打开本地原型，检查导航、应用图标／包名区域、包名搜索、选择保存、应用策略归属设置、权限场景、通知详情和示例加入码入口。未读取截图，也未操作用户设备或真实浏览器扩展。
 
-证据：初版为根目录 `.tools/product-wireframe-review/result.json`，接收设备增量为 `result-recipients.json`（同目录），新增草稿／保存、空选择和仅选择一个浏览器的 DOM 检查。临时浏览器已关闭，调试端口已释放，临时 profile 已删除。这是原型 DOM 冒烟，不是正式 Google Chrome、Android 或服务端功能验收。
+证据：初版为根目录 `.tools/product-wireframe-review/result.json`，接收设备增量为 `result-recipients.json`（同目录），新增草稿／保存、空选择和仅选择一个浏览器的 DOM 检查。临时浏览器已关闭，调试端口已释放，临时 profile 已删除。这是原型 DOM 快速检查，不是正式 Google Chrome、Android 或服务端功能验收。
